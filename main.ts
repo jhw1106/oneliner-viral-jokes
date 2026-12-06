@@ -16,6 +16,9 @@ function main(): void {
   if (JOKE.trim().length === 0) {
     throw new Error("joke must not be only whitespace");
   }
+  if (JOKE !== JOKE.trim()) {
+    throw new Error("joke must not start or end with whitespace");
+  }
   if (JOKE.includes("\n") || JOKE.includes("\r")) {
     throw new Error("joke must be a single line");
   }
